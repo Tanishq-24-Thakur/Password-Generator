@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A simple, secure, locally-run Password Manager using JavaScript and AES encryption." />
+  <title>🔐 PassVault – Password Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="Style.css" />
+</head>
+<body>
+
+  <div class="screen" id="lockScreen">
+    <div class="lock-card">
+      <div class="lock-icon">🔐</div>
+      <h1>PassVault</h1>
+      <p class="subtitle">Your passwords, safe &amp; local</p>
+
+      <div class="input-group">
+        <label for="master">Master Password</label>
+        <div class="input-wrap">
+          <input type="password" id="master" placeholder="Enter master password…" />
+          <button class="eye-btn" onclick="toggleMasterEye()" id="masterEye" title="Show/Hide">👁</button>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" onclick="unlock()" id="unlockBtn">Unlock Vault</button>
+      <p class="hint">💡 Any password works — it's used to encrypt your data locally.</p>
+    </div>
+  </div>
+
+  <div class="screen" id="appScreen" style="display:none;">
+
+    <header class="app-header">
+      <div class="header-left">
+        <span class="logo">🔐 PassVault</span>
+      </div>
+      <div class="header-right">
+        <span id="vaultCount" class="badge">0 passwords</span>
+        <button class="btn btn-sm btn-danger" onclick="lockVault()">🔒 Lock</button>
+      </div>
+    </header>
+
+    <main class="app-main">
+
+      <section class="card" id="addSection">
+        <h2 class="section-title">➕ Add New Password</h2>
+
+        <div class="form-grid">
+          <div class="input-group">
+            <label for="site">🌐 Website / App</label>
+            <input type="text" id="site" placeholder="e.g. google.com" />
+          </div>
+
+          <div class="input-group">
+            <label for="user">👤 Username / Email</label>
+            <input type="text" id="user" placeholder="e.g. yourname@email.com" />
+          </div>
+
+          <div class="input-group full-width">
+            <label for="pass">🔑 Password</label>
+            <div class="input-wrap">
+              <input type="password" id="pass" placeholder="Enter or generate a password…" oninput="checkStrength()" />
+              <button class="eye-btn" onclick="togglePassEye()" title="Show/Hide">👁</button>
+            </div>
+            <div class="strength-bar-wrap" id="strengthWrap" style="display:none;">
+              <div class="strength-bar" id="strengthBar"></div>
+            </div>
+            <p id="strength" class="strength-text"></p>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-secondary" onclick="generate()">🎲 Generate Password</button>
+          <button class="btn btn-primary" onclick="save()">💾 Save Password</button>
+        </div>
+      </section>
+
+      <section class="card" id="listSection">
+        <div class="list-header">
+          <h2 class="section-title">📋 Saved Passwords</h2>
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="search" placeholder="Search by website…" oninput="showData()" />
+          </div>
+        </div>
+
+        <div id="list">
+          <div class="empty-state" id="emptyState">
+            <p>🗂️ No passwords saved yet.</p>
+            <small>Add your first password above!</small>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="app-footer">
+      <p>💾 All data is stored locally in your browser. Nothing is sent to any server.</p>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="Script.js"></script>
+</body>
+</html>
